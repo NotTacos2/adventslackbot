@@ -120,6 +120,21 @@ app.action("desk1leftdrawer", async ({ ack, say }) => {
     await say("I drew this painting for you! https://nottacos2.github.io/deskwebsite/painting.jpg");
 });
 
+app.action("desk1topdrawer", async ({ ack, say }) => {
+    await ack();
+    await say("I remember that you used to clean your shoes to wait for me :D");
+});
+
+app.action("desk1downdrawer", async ({ ack, say }) => {
+    await ack();
+    await say("**Quotes for you!** “Love recognizes no barriers.” — Maya A, “Love is friendship that has caught fire.” — Ann L");
+});
+
+app.action("desk1rightdrawer", async ({ ack, say }) => {
+    await ack();
+    await say("I love how you're really cool and I wish to become like you someday!!");
+});
+
 (async () => {
     app.event("member_joined_channel", async ({ event, say }) => {
         if (event.channel === process.env.channelid) {

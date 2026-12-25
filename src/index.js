@@ -117,7 +117,7 @@ app.action("desk1", async ({ ack, say }) => {
 
 app.action("desk1leftdrawer", async ({ ack, say }) => {
     await ack();
-    await say("")
+    await say("I drew this painting for you! https://nottacos2.github.io/deskwebsite/painting.jpg");
 });
 
 (async () => {

@@ -24,6 +24,7 @@ app.command("/sendagifttocollin", async ({ command, body, ack, respond, client }
 
 app.command("/collinsmemoriestable", async ({ command, ack, say }) => {
     await say({
+        text: "Which desk would you like to see?",
         blocks: [
             {
                 type: "section",
@@ -62,12 +63,13 @@ app.command("/collinsmemoriestable", async ({ command, ack, say }) => {
 app.action("desk1", async ({ ack, say }) => {
     await ack();
     await say({
+        text: "Which drawer would you like to see? (Desk 1)",
         blocks: [
             {
                 type: "section",
                 text: {
                     type: "mrkdwn",
-                    text: "Which drawer would you like to see?"
+                    text: "Which drawer would you like to see? (Desk 1)"
                 }
             },
             {
@@ -115,6 +117,63 @@ app.action("desk1", async ({ ack, say }) => {
     });
 });
 
+app.action("desk2", async ({ ack, say }) => {
+    await ack();
+    await say({
+        text: "Which drawer would you like to see? (Desk 2)",
+        blocks: [
+            {
+                type: "section",
+                text: {
+                    type: "mrkdwn",
+                    text: "Which drawer would you like to see? (Desk 2)"
+                }
+            },
+            {
+                type: "actions",
+                elements: [
+                    {
+                        type: "button",
+                        text: {
+                            type: "plain_text",
+                            text: "Left Drawer",
+                            emoji: false
+                        },
+                        action_id: "desk2leftdrawer"
+                    },
+                    {
+                        type: "button",
+                        text: {
+                            type: "plain_text",
+                            text: "Top Drawer",
+                            emoji: false
+                        },
+                        action_id: "desk2topdrawer"
+                    },
+                    {
+                        type: "button",
+                        text: {
+                            type: "plain_text",
+                            text: "Down Drawer",
+                            emoji: false
+                        },
+                        action_id: "desk2downdrawer"
+                    },
+                    {
+                        type: "button",
+                        text: {
+                            type: "plain_text",
+                            text: "Right Drawer",
+                            emoji: false
+                        },
+                        action_id: "desk2rightdrawer"
+                    }
+                ]
+            }
+        ]
+    });
+});
+
 app.action("desk1leftdrawer", async ({ ack, say }) => {
     await ack();
     await say("I drew this painting for you! https://nottacos2.github.io/deskwebsite/painting.jpg");
@@ -127,12 +186,32 @@ app.action("desk1topdrawer", async ({ ack, say }) => {
 
 app.action("desk1downdrawer", async ({ ack, say }) => {
     await ack();
-    await say("**Quotes for you!** “Love recognizes no barriers.” — Maya A, “Love is friendship that has caught fire.” — Ann L");
+    await say("Quotes for you! “Love recognizes no barriers.” — Maya A, “Love is friendship that has caught fire.” — Ann L");
 });
 
 app.action("desk1rightdrawer", async ({ ack, say }) => {
     await ack();
     await say("I love how you're really cool and I wish to become like you someday!!");
+});
+
+app.action("desk2leftdrawer", async ({ ack, say }) => {
+    await ack();
+    await say("This was our favorite song! https://www.youtube.com/watch?v=dQw4w9WgXcQ");
+});
+
+app.action("desk2topdrawer", async ({ ack, say }) => {
+    await ack();
+    await say("Your birthday was dec 25, right?");
+});
+
+app.action("desk2downdrawer", async ({ ack, say }) => {
+    await ack();
+    await say("surprise!! :D");
+});
+
+app.action("desk2rightdrawer", async ({ ack, say }) => {
+    await ack();
+    await say("Our favorite fun facts! bananas are berries, but not strawberries. sharks existed before trees");
 });
 
 (async () => {
